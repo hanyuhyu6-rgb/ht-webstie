@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Hygtia Therapeutics</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#7CB342',
+                        'primary-dark': '#558B2F',
+                        'primary-light': '#AED581',
+                        'dark-gray': '#333333',
+                        'light-gray': '#F5F5F5'
+                    },
+                    fontFamily: {
+                        sans: ['Helvetica', 'Arial', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .transition-all-300 {
+                transition: all 0.3s ease;
+            }
+            .nav-link.active {
+                border-bottom: 2px solid #7CB342;
+                color: #7CB342;
+            }
+        }
+        
+        /* Custom Styles */
+        body {
+            font-family: Helvetica, Arial, sans-serif;
+        }
+        
+        .hero-bg {
+            background-image: url('https://p3-doubao-search-sign.byteimg.com/labis/39b1d5b2d322a42e0bab12b31609d66f~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787453777&x-signature=2U%2FdUiWX7Pu1uIr6A01Z6Ab613w%3D');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .form-input:focus {
+            border-color: #7CB342;
+            box-shadow: 0 0 0 2px rgba(124, 179, 66, 0.2);
+        }
+        
+        .map-container {
+            height: 300px;
+            background-color: #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .map-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .map-marker {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            background-color: #7CB342;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.2);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white text-dark-gray">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center">
+                    <div class="text-primary text-3xl font-bold">hygtia</div>
+                    <div class="text-dark-gray text-xs ml-1">THERAPEUTICS</div>
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-sm uppercase font-medium py-2 transition-all-300">Home</a>
+                    <a href="science.html" class="nav-link text-sm uppercase font-medium py-2 transition-all-300">Our Science</a>
+                    <a href="pipeline.html" class="nav-link text-sm uppercase font-medium py-2 transition-all-300">Our Pipeline</a>
+                    <a href="#" class="nav-link text-sm uppercase font-medium py-2 transition-all-300">About Us</a>
+                    <a href="contact.html" class="nav-link active text-sm uppercase font-medium py-2 transition-all-300">Contact</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-dark-gray focus:outline-none">
+                        <i class="fa fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="md:hidden hidden pt-4 pb-2">
+                <a href="index.html" class="block py-2 text-sm uppercase font-medium">Home</a>
+                <a href="science.html" class="block py-2 text-sm uppercase font-medium">Our Science</a>
+                <a href="pipeline.html" class="block py-2 text-sm uppercase font-medium">Our Pipeline</a>
+                <a href="#" class="block py-2 text-sm uppercase font-medium">About Us</a>
+                <a href="contact.html" class="block py-2 text-sm uppercase font-medium text-primary">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg h-screen flex items-center">
+        <div class="container mx-auto px-4 hero-content">
+            <div class="max-w-3xl" data-aos="fade-right" data-aos-duration="1000">
+                <h1 class="text-white text-5xl md:text-6xl font-bold uppercase mb-6 text-shadow">Contact Us</h1>
+                <p class="text-white text-xl mb-8 text-shadow">We look forward to hearing from you</p>
+                <a href="#contact-form" class="bg-primary hover:bg-primary-dark text-white font-medium py-3 px-8 rounded-md transition-all-300 inline-block">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact-form" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold uppercase mb-4">Contact Hygtia Therapeutics</h2>
+                <p class="text-lg max-w-3xl mx-auto">Have questions about our programs, partnerships, or career opportunities? We're here to help.</p>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row gap-12">
+                <!-- Contact Information -->
+                <div class="lg:w-1/3" data-aos="fade-right">
+                    <div class="bg-light-gray rounded-lg p-8 shadow-md h-full">
+                        <h3 class="text-2xl font-bold mb-6">Contact Information</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-primary-light bg-opacity-20 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fa fa-map-marker text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">Our Headquarters</h4>
+                                    <p class="text-gray-700">123 Innovation Way, Suite 450<br>Cambridge, MA 02142, USA</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-primary-light bg-opacity-20 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fa fa-envelope text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">Email Us</h4>
+                                    <p class="text-gray-700 mb-2">General Inquiries:</p>
+                                    <a href="mailto:info@hygtia.com" class="text-primary hover:underline">info@hygtia.com</a>
+                                    <p class="text-gray-700 mt-4 mb-2">Partnership Opportunities:</p>
+                                    <a href="mailto:partnerships@hygtia.com" class="text-primary hover:underline">partnerships@hygtia.com</a>
+                                    <p class="text-gray-700 mt-4 mb-2">Career Inquiries:</p>
+                                    <a href="mailto:careers@hygtia.com" class="text-primary hover:underline">careers@hygtia.com</a>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-primary-light bg-opacity-20 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fa fa-phone text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">Call Us</h4>
+                                    <p class="text-gray-700">Main Office: <a href="tel:+16175551234" class="hover:text-primary">+1 (617) 555-1234</a></p>
+                                    <p class="text-gray-700">Fax: +1 (617) 555-1235</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-primary-light bg-opacity-20 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fa fa-linkedin text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">Connect With Us</h4>
+                                    <a href="#" class="text-primary hover:underline flex items-center">
+                                        <i class="fa fa-linkedin mr-2"></i>
+                                        <span>LinkedIn</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-10">
+                            <h4 class="font-bold mb-4">Our Location</h4>
+                            <div class="map-container">
+                                <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/ed61b7a3a9d04f38b5c8e694b9e4127d.png~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=202602241055209FA52DBA1780B96E9E5F&rrcfp=8a172a1a&x-expires=1772506520&x-signature=UKXWHuPHSAnuAk6s%2B5ZrFWVGLAQ%3D" alt="Office location map">
+                                <div class="map-marker"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="lg:w-2/3" data-aos="fade-left">
+                    <div class="bg-white rounded-lg p-8 shadow-md">
+                        <h3 class="text-2xl font-bold mb-6">Send Us a Message</h3>
+                        
+                        <form id="contactForm" class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="name" class="block text-gray-700 font-medium mb-2">Name *</label>
+                                    <input type="text" id="name" name="name" class="form-input w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none" required>
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-gray-700 font-medium mb-2">Email *</label>
+                                    <input type="email" id="email" name="email" class="form-input w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none" required>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="company" class="block text-gray-700 font-medium mb-2">Company</label>
+                                <input type="text" id="company" name="company" class="form-input w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none">
+                            </div>
+                            
+                            <div>
+                                <label for="subject" class="block text-gray-700 font-medium mb-2">Subject *</label>
+                                <select id="subject" name="subject" class="form-input w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none" required>
+                                    <option value="" disabled selected>Please select a subject</option>
+                                    <option value="general">General Inquiry</option>
+                                    <option value="partnership">Partnership Opportunity</option>
+                                    <option value="career">Career Inquiry</option>
+                                    <option value="media">Media Inquiry</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label for="message" class="block text-gray-700 font-medium mb-2">Message *</label>
+                                <textarea id="message" name="message" rows="6" class="form-input w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none" required></textarea>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <input type="checkbox" id="privacy" name="privacy" class="w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary" required>
+                                <label for="privacy" class="ml-2 block text-gray-700">I agree to the <a href="#" class="text-primary hover:underline">Privacy Policy</a> *</label>
+                            </div>
+                            
+                            <div>
+                                <button type="submit" id="submitForm" class="bg-primary hover:bg-primary-dark text-white font-medium py-3 px-8 rounded-md transition-all-300">Send Message</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Options Section -->
+    <section class="py-20 bg-light-gray">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold uppercase mb-4">More Ways to Connect</h2>
+                <p class="text-lg max-w-3xl mx-auto">Explore additional ways to engage with our team</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Career Opportunities -->
+                <div class="bg-white rounded-lg shadow-md p-8 transition-all-300 hover:shadow-lg hover:-translate-y-1" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-primary-light bg-opacity-20 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-briefcase text-primary text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Career Opportunities</h3>
+                    <p class="text-gray-700 mb-6">Join our team of dedicated scientists and professionals working to develop transformative therapies. Explore current openings and submit your application.</p>
+                    <a href="#" class="text-primary hover:underline font-medium flex items-center">
+                        <span>View Open Positions</span>
+                        <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Partnerships -->
+                <div class="bg-white rounded-lg shadow-md p-8 transition-all-300 hover:shadow-lg hover:-translate-y-1" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-primary-light bg-opacity-20 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-handshake-o text-primary text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Partnerships</h3>
+                    <p class="text-gray-700 mb-6">We collaborate with academic institutions, research organizations, and pharmaceutical companies to advance innovative therapies. Learn more about our partnership opportunities.</p>
+                    <a href="#" class="text-primary hover:underline font-medium flex items-center">
+                        <span>Explore Partnerships</span>
+                        <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Media Inquiries -->
+                <div class="bg-white rounded-lg shadow-md p-8 transition-all-300 hover:shadow-lg hover:-translate-y-1" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-primary-light bg-opacity-20 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-newspaper-o text-primary text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Media Inquiries</h3>
+                    <p class="text-gray-700 mb-6">For journalists and media professionals seeking information about Hygtia Therapeutics, our programs, or our leadership team.</p>
+                    <a href="#" class="text-primary hover:underline font-medium flex items-center">
+                        <span>Media Resources</span>
+                        <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold uppercase mb-4">Frequently Asked Questions</h2>
+                <p class="text-lg max-w-3xl mx-auto">Find answers to common questions about our company and programs</p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto">
+                <div class="space-y-6">
+                    <div class="border border-gray-200 rounded-lg overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                        <button class="faq-toggle w-full flex justify-between items-center p-6 text-left bg-white hover:bg-light-gray transition-all-300">
+                            <span class="font-bold text-lg">What therapeutic areas is Hygtia Therapeutics focused on?</span>
+                            <i class="fa fa-plus text-primary transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6">
+                            <p class="text-gray-700">Hygtia Therapeutics is currently focused on developing therapies for inflammatory diseases, autoimmune disorders, fibrotic diseases, oncology, and neurological disorders. Our pipeline includes programs in various stages of development across these therapeutic areas.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="border border-gray-200 rounded-lg overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                        <button class="faq-toggle w-full flex justify-between items-center p-6 text-left bg-white hover:bg-light-gray transition-all-300">
+                            <span class="font-bold text-lg">How can I stay updated on Hygtia's clinical trials and pipeline progress?</span>
+                            <i class="fa fa-plus text-primary transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6">
+                            <p class="text-gray-700">You can stay updated by visiting our website regularly, following us on LinkedIn, or subscribing to our newsletter. We also announce significant milestones and clinical trial results through press releases and on our website.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="border border-gray-200 rounded-lg overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                        <button class="faq-toggle w-full flex justify-between items-center p-6 text-left bg-white hover:bg-light-gray transition-all-300">
+                            <span class="font-bold text-lg">Does Hygtia Therapeutics offer internship or fellowship programs?</span>
+                            <i class="fa fa-plus text-primary transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6">
+                            <p class="text-gray-700">Yes, we offer internship and fellowship programs for students and recent graduates interested in gaining experience in the biopharmaceutical industry. These opportunities are posted on our careers page when available.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="border border-gray-200 rounded-lg overflow-hidden" data-aos="fade-up" data-aos-delay="400">
+                        <button class="faq-toggle w-full flex justify-between items-center p-6 text-left bg-white hover:bg-light-gray transition-all-300">
+                            <span class="font-bold text-lg">How does Hygtia approach partnerships and collaborations?</span>
+                            <i class="fa fa-plus text-primary transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6">
+                            <p class="text-gray-700">We believe in the power of collaboration to advance science and develop innovative therapies. We actively seek partnerships with academic institutions, research organizations, and pharmaceutical companies that share our commitment to addressing unmet medical needs. Our partnership approach is flexible and tailored to each opportunity.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="border border-gray-200 rounded-lg overflow-hidden" data-aos="fade-up" data-aos-delay="500">
+                        <button class="faq-toggle w-full flex justify-between items-center p-6 text-left bg-white hover:bg-light-gray transition-all-300">
+                            <span class="font-bold text-lg">Where is Hygtia Therapeutics located?</span>
+                            <i class="fa fa-plus text-primary transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6">
+                            <p class="text-gray-700">Our headquarters is located in Cambridge, Massachusetts, in the heart of the biotech hub. We also have research facilities in San Francisco, California, and additional offices in Europe.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="py-20 bg-primary-dark text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold uppercase mb-6" data-aos="fade-up">Ready to Connect?</h2>
+            <p class="text-xl mb-10 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">Our team is here to answer your questions and explore opportunities with you</p>
+            <a href="#contact-form" class="bg-white text-primary hover:bg-gray-100 font-medium py-3 px-8 rounded-md transition-all-300 inline-block" data-aos="fade-up" data-aos-delay="200">Send Us a Message</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-gray text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="text-primary text-3xl font-bold">hygtia</div>
+                        <div class="text-white text-xs ml-1">THERAPEUTICS</div>
+                    </div>
+                    <p class="text-gray-400 mb-6">Pioneering transformative therapies to address unmet medical needs.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-primary transition-all-300">
+                            <i class="fa fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-all-300">
+                            <i class="fa fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-all-300">
+                            <i class="fa fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-all-300">
+                            <i class="fa fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6 uppercase">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-primary transition-all-300">Home</a></li>
+                        <li><a href="science.html" class="text-gray-400 hover:text-primary transition-all-300">Our Science</a></li>
+                        <li><a href="pipeline.html" class="text-gray-400 hover:text-primary transition-all-300">Our Pipeline</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-all-300">About Us</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-primary transition-all-300">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6 uppercase">Contact</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker text-primary mt-1 mr-3"></i>
+                            <span class="text-gray-400">123 Innovation Way, Suite 450<br>Cambridge, MA 02142, USA</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-envelope text-primary mr-3"></i>
+                            <a href="mailto:info@hygtia.com" class="text-gray-400 hover:text-primary transition-all-300">info@hygtia.com</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-phone text-primary mr-3"></i>
+                            <a href="tel:+16175551234" class="text-gray-400 hover:text-primary transition-all-300">+1 (617) 555-1234</a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6 uppercase">Legal</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-all-300">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-all-300">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-all-300">Cookie Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-all-300">Legal Notices</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+                <p class="text-gray-500">&copy; 2026 Hygtia Therapeutics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-lg max-w-md w-full p-8">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fa fa-check text-green-500 text-3xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">Message Sent Successfully!</h3>
+                <p class="text-gray-700 mb-6">Thank you for contacting us. Our team will get back to you as soon as possible.</p>
+                <button id="closeModal" class="bg-primary hover:bg-primary-dark text-white font-medium py-2 px-6 rounded-md transition-all-300">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize AOS Animation Library
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true
+            });
+            
+            // Mobile Menu Toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // Smooth Scrolling for Anchor Links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        if (!mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                        }
+                    }
+                });
+            });
+            
+            // Active Navigation Link Highlighting
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            window.addEventListener('scroll', function() {
+                let current = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (window.pageYOffset >= sectionTop - 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}` || 
+                        (current === '' && link.getAttribute('href') === 'contact.html')) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+            
+            // FAQ Toggles
+            const faqToggles = document.querySelectorAll('.faq-toggle');
+            
+            faqToggles.forEach(toggle => {
+                toggle.addEventListener('click', function() {
+                    const content = this.nextElementSibling;
+                    const icon = this.querySelector('i');
+                    
+                    content.classList.toggle('hidden');
+                    icon.classList.toggle('fa-plus');
+                    icon.classList.toggle('fa-minus');
+                    icon.classList.toggle('rotate-45');
+                });
+            });
+            
+            // Contact Form Submission
+            const contactForm = document.getElementById('contactForm');
+            const successModal = document.getElementById('successModal');
+            const closeModal = document.getElementById('closeModal');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Simulate form submission
+                setTimeout(() => {
+                    successModal.classList.remove('hidden');
+                    contactForm.reset();
+                }, 1000);
+            });
+            
+            closeModal.addEventListener('click', function() {
+                successModal.classList.add('hidden');
+            });
+            
+            // Close modal on outside click
+            successModal.addEventListener('click', function(e) {
+                if (e.target === successModal) {
+                    successModal.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

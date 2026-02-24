@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Pipeline - Hygtia Therapeutics</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#7CB342',
+                        'primary-dark': '#558B2F',
+                        'primary-light': '#AED581',
+                        'dark-gray': '#333333',
+                        'light-gray': '#F5F5F5'
+                    },
+                    fontFamily: {
+                        sans: ['Helvetica', 'Arial', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .transition-all-300 {
+                transition: all 0.3s ease;
+            }
+            .nav-link.active {
+                border-bottom: 2px solid #7CB342;
+                color: #7CB342;
+            }
+        }
+        
+        /* Custom Styles */
+        body {
+            font-family: Helvetica, Arial, sans-serif;
+        }
+        
+        .hero-bg {
+            background-image: url('https://p3-doubao-search-sign.byteimg.com/labis/39b1d5b2d322a42e0bab12b31609d66f~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787453777&x-signature=2U%2FdUiWX7Pu1uIr6A01Z6Ab613w%3D');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .pipeline-bg {
+            background-color: #f0f7e6;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%237cb342' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .pipeline-progress {
+            position: relative;
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .pipeline-progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #7CB342 0%, #AED581 100%);
+            border-radius: 4px;
+            transition: width 1s ease-in-out;
+        }
+        
+        .pipeline-progress.phase-1::after {
+            width: 25%;
+        }
+        
+        .pipeline-progress.phase-2::after {
+            width: 50%;
+        }
+        
+        .pipeline-progress.phase-3::after {
+            width: 75%;
+        }
+        
+        .pipeline-progress.approved::after {
+            width: 100%;
+        }
+        
+        .pipeline-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.8);
+            z-index: 2;
+        }
+        
+        .pipeline-dot.discovery {
+            background-color: #7CB342;
+            box-shadow: 0 0 0 4px rgba(124, 179, 66, 0.3);
+        }
+        
+        .pipeline-dot.preclinical {
+            background-color: #AED581;
+            box-shadow: 0 0 0 4px rgba(174, 213, 129, 0.3);
+        }
+        
+        .pipeline-dot.phase-1 {
+            background-color: #FCD34D;
+            box-shadow: 0 0 0 4px rgba(252, 211, 77, 0.3);
+        }
+        
+        .pipeline-dot.phase-2 {
+            background-color: #FB923C;
+            box-shadow: 0 0 0 4px rgba(251, 146, 60, 0.3);
+        }
+        
+        .pipeline-dot.phase-3 {
+            background-color: #F87171;
+            box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.3);
+        }
+        
+        .pipeline-dot.approved {
+            background-color: #60A5FA;
+            box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.3);
+        }
+        
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .glow {
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 5px rgba(124, 179, 66, 0.4);
+            }
+            to {
+                box-shadow: 0 0 20px rgba(124, 179, 66, 0.8);
+            }
+        }
+    </style>
+</head>
+<body class="bg-white text-dark-gray">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center">
+                    <div class="text-primary text-3xl font-bold">hygtia</div>
+                    <div class="text-dark-gray text-xs ml-1">THERAPEUTICS</div>
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-sm uppercase font-medium py-2 transition-all-300">Home</a>
+                    <a href="science.html" class="nav-link text-sm uppercase font-medium py-2 transition-all-300">Our Science</a>
+                    <a href="pipeline.html" class="nav-link active text-sm uppercase font-medium py-2 transition-all-300">Our Pipeline</a>
+                    <a href="#" class="nav-link text-sm uppercase font-medium py-2 transition-all-300">About Us</a>
+                    <a href="contact.html" class="nav-link text-sm uppercase font-medium py-2 transition-all-300">Contact</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-dark-gray focus:outline-none">
+                        <i class="fa fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="md:hidden hidden pt-4 pb-2">
+                <a href="index.html" class="block py-2 text-sm uppercase font-medium">Home</a>
+                <a href="science.html" class="block py-2 text-sm uppercase font-medium">Our Science</a>
+                <a href="pipeline.html" class="block py-2 text-sm uppercase font-medium text-primary">Our Pipeline</a>
+                <a href="#" class="block py-2 text-sm uppercase font-medium">About Us</a>
+                <a href="contact.html" class="block py-2 text-sm uppercase font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg h-screen flex items-center">
+        <div class="container mx-auto px-4 hero-content">
+            <div class="max-w-3xl" data-aos="fade-right" data-aos-duration="1000">
+                <h1 class="text-white text-5xl md:text-6xl font-bold uppercase mb-6 text-shadow">Our Pipeline</h1>
+                <p class="text-white text-xl mb-8 text-shadow">Developing innovative therapies to address unmet medical needs</p>
+                <a href="#pipeline-overview" class="bg-primary hover:bg-primary-dark text-white font-medium py-3 px-8 rounded-md transition-all-300 inline-block">View Pipeline</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pipeline Overview Section -->
+    <section id="pipeline-overview" class="py-20 pipeline-bg">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold uppercase mb-4">Development Pipeline</h2>
+                <p class="text-lg max-w-3xl mx-auto">Our diverse pipeline includes programs in various stages of development across multiple therapeutic areas</p>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-10 mb-12" data-aos="fade-up" data-aos-delay="100">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="border-b border-gray-200">
+                                <th class="text-left py-4 px-2 font-medium">Program</th>
+                                <th class="text-left py-4 px-2 font-medium">Indication</th>
+                                <th class="text-left py-4 px-2 font-medium">Discovery</th>
+                                <th class="text-left py-4 px-2 font-medium">Preclinical</th>
+                                <th class="text-left py-4 px-2 font-medium">Phase 1</th>
+                                <th class="text-left py-4 px-2 font-medium">Phase 2</th>
+                                <th class="text-left py-4 px-2 font-medium">Phase 3</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-200">
+                                <td class="py-4 px-2 font-medium">HYG-101</td>
+                                <td class="py-4 px-2">Inflammatory Diseases</td>
+                                <td class="py-4 px-2">
+                                    <div class="pipeline-progress approved relative">
+                                        <div class="pipeline-dot approved" style="left: 100%;"></div>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-2">
+                                    <div class="pipeline-progress approved relative">
+                                        <div class="pipeline-dot approved" style="left: 100%;"></div>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-2">
+                                    <div class="pipeline-progress approved relative">
+                                        <div class="pipeline-dot approved" style="left: 100%;"></div>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-2">
+                                    <div class="pipeline-progress phase-2 relative">
+                                        <div class="pipeline-dot phase-2 glow" style="left: 50%;"></div>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-2">
+                                    <div class="pipeline-progress relative"></div>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td class="py-4 px-2 font-medium">HYG-202</td>
+                                <td class="py-4 px-2">Autoimmune Disorders</td>
+                                <td class="py-4 px-2">
+                                    <div class="pipeline-progress approved relative">
+                                        <div class="pipeline-dot approved" style="left: 100%;"></div>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-2">
+                                    <div class="pipeline-progress approved relative">
+                                        <div class="pipeline-dot approved" style="left: 100%;"></div>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-2">
+                                    <div class="pipeline-progress phase-1 relative">
+                                        <div class="pipeline-dot phase-1 glow" style="left: 25%;"></div>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-2">
+                                    <div class="pipeline-progress relative"></div>
+                                </td>
+                                <td class="py-4 px-2">
+                                    <div class="pipeline-progress relative"></div>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td class="py-4 px-2 font-medium">HYG-303</td>
+                                <td class="py-4 px-2">Fibrotic Diseases</td>
+                                <td class="py-4 px-2">
+                                    <div class="pipeline-progress approved relative">
+                                        <div class="pipeline-dot approved" style="left: 100%;"></div>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-2">
+                                    <div class="pipeline-progress phase-2 relative">
+                                        <div class="pipeline-dot preclinical glow" style="left: 50%;"></div>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-2">
+                                    <div class="pipeline-progress relative"></div>
+                                </td>
+                                <td class="py-4 px-2">
+                                    <div class="pipeline-progress relative"></div>
+                                </td>
+                                <td class="py-4 px-2">
+                                    <div class="pipeline-progress relative"></div>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td class="py-4 px-2 font-medium">HYG-404</td>
+                                <td class="py-4 px-2">Oncology</td>
+                                <td class="py-4 px-2">
+                                    <div class="pipeline-progress phase-1 relative">
+                                        <div class="pipeline-dot discovery glow" style="left: 25%;"></div>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-2">
+                                    <div class="pipeline-progress relative"></div>
+                                </td>
+                                <td class="py-4 px-2">
+                                    <div class="pipeline-progress relative"></div>
+                                </td>
+                                <td class="py-4 px-2">
+                                    <div class="pipeline-progress relative"></div>
+                                </td>
+                                <td class="py-4 px-2">
+                                    <div class="pipeline-progress relative"></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 px-2 font-medium">HYG-505</td>
+                                <td class="py-4 px-2">Neurological Disorders</td>
+                                <td class="py-4 px-2">
+                                    <div class="pipeline-progress phase-1 relative">
+                                        <div class="pipeline-dot discovery glow" style="left: 10%;"></div>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-2">
+                                    <div class="pipeline-progress relative"></div>
+                                </td>
+                                <td class="py-4 px-2">
+                                    <div class="pipeline-progress relative"></div>
+                                </td>
+                                <td class="py-4 px-2">
+                                    <div class="pipeline-progress relative"></div>
+                                </td>
+                                <td class="py-4 px-2">
+                                    <div class="pipeline-progress relative"></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="flex justify-center mb-16">
+                <div class="flex items-center space-x-6 text-sm flex-wrap justify-center">
+                    <div class="flex items-center mb-2">
+                        <div class="w-3 h-3 bg-primary rounded-full mr-2"></div>
+                        <span>Discovery</span>
+                    </div>
+                    <div class="flex items-center mb-2">
+                        <div class="w-3 h-3 bg-primary-light rounded-full mr-2"></div>
+                        <span>Preclinical</span>
+                    </div>
+                    <div class="flex items-center mb-2">
+                        <div class="w-3 h-3 bg-yellow-400 rounded-full mr-2"></div>
+                        <span>Phase 1</span>
+                    </div>
+                    <div class="flex items-center mb-2">
+                        <div class="w-3 h-3 bg-orange-500 rounded-full mr-2"></div>
+                        <span>Phase 2</span>
+                    </div>
+                    <div class="flex items-center mb-2">
+                        <div class="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
+                        <span>Phase 3</span>
+                    </div>
+                    <div class="flex items-center mb-2">
+                        <div class="w-3 h-3 bg-blue-500 rounded-full mr-2"></div>
+                        <span>Approved</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program Details Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold uppercase mb-4">Program Details</h2>
+                <p class="text-lg max-w-3xl mx-auto">Learn more about our key therapeutic programs</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- HYG-101 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden program-card transition-all-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="bg-primary text-white p-6">
+                        <h3 class="text-2xl font-bold mb-2">HYG-101</h3>
+                        <p class="text-lg">Inflammatory Diseases</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-primary-light bg-opacity-20 rounded-full flex items-center justify-center mr-4">
+                                <i class="fa fa-flask text-primary text-2xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold">Current Phase: Phase 2</p>
+                                <p class="text-gray-600">Expected Completion: Q2 2027</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-6">HYG-101 is a novel small molecule inhibitor targeting a key inflammatory pathway. It has shown promising results in reducing inflammation and improving symptoms in patients with rheumatoid arthritis and other inflammatory conditions.</p>
+                        <h4 class="font-bold mb-3">Key Highlights:</h4>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                <span>Significant reduction in disease activity scores in Phase 1 trials</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                <span>Favorable safety profile with minimal adverse events</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                <span>Potential for once-daily oral administration</span>
+                            </li>
+                        </ul>
+                        <button class="program-details-btn w-full bg-primary hover:bg-primary-dark text-white font-medium py-2 px-4 rounded-md transition-all-300" data-program="hyg-101">View Detailed Information</button>
+                    </div>
+                </div>
+                
+                <!-- HYG-202 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden program-card transition-all-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-primary text-white p-6">
+                        <h3 class="text-2xl font-bold mb-2">HYG-202</h3>
+                        <p class="text-lg">Autoimmune Disorders</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-primary-light bg-opacity-20 rounded-full flex items-center justify-center mr-4">
+                                <i class="fa fa-flask text-primary text-2xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold">Current Phase: Phase 1</p>
+                                <p class="text-gray-600">Expected Completion: Q4 2026</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-6">HYG-202 is a monoclonal antibody that selectively targets immune cells involved in the pathogenesis of autoimmune diseases. It is currently being evaluated in patients with systemic lupus erythematosus (SLE).</p>
+                        <h4 class="font-bold mb-3">Key Highlights:</h4>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                <span>Novel mechanism of action targeting B-cell activation</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                <span>Preclinical data showed significant reduction in autoantibody production</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                <span>Potential for quarterly dosing regimen</span>
+                            </li>
+                        </ul>
+                        <button class="program-details-btn w-full bg-primary hover:bg-primary-dark text-white font-medium py-2 px-4 rounded-md transition-all-300" data-program="hyg-202">View Detailed Information</button>
+                    </div>
+                </div>
+                
+                <!-- HYG-303 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden program-card transition-all-300" data-aos="fade-up" data-aos-delay="300">
+                    <div class="bg-primary text-white p-6">
+                        <h3 class="text-2xl font-bold mb-2">HYG-303</h3>
+                        <p class="text-lg">Fibrotic Diseases</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-primary-light bg-opacity-20 rounded-full flex items-center justify-center mr-4">
+                                <i class="fa fa-flask text-primary text-2xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold">Current Phase: Preclinical</p>
+                                <p class="text-gray-600">Expected IND Filing: Q1 2027</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-6">HYG-303 is a small molecule designed to inhibit fibrosis by targeting specific signaling pathways involved in extracellular matrix production. It has shown promising results in preclinical models of pulmonary fibrosis and liver cirrhosis.</p>
+                        <h4 class="font-bold mb-3">Key Highlights:</h4>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                <span>Demonstrated reversal of established fibrosis in animal models</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                <span>Selective targeting of fibrotic pathways with minimal off-target effects</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                <span>Potential for use in multiple fibrotic indications</span>
+                            </li>
+                        </ul>
+                        <button class="program-details-btn w-full bg-primary hover:bg-primary-dark text-white font-medium py-2 px-4 rounded-md transition-all-300" data-program="hyg-303">View Detailed Information</button>
+                    </div>
+                </div>
+                
+                <!-- HYG-404 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden program-card transition-all-300" data-aos="fade-up" data-aos-delay="400">
+                    <div class="bg-primary text-white p-6">
+                        <h3 class="text-2xl font-bold mb-2">HYG-404</h3>
+                        <p class="text-lg">Oncology</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-primary-light bg-opacity-20 rounded-full flex items-center justify-center mr-4">
+                                <i class="fa fa-flask text-primary text-2xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold">Current Phase: Discovery</p>
+                                <p class="text-gray-600">Expected Preclinical: Q3 2027</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-6">HYG-404 is a novel targeted therapy for solid tumors, focusing on a previously undruggable oncogenic driver. It utilizes our proprietary drug discovery platform to selectively target cancer cells while sparing normal tissues.</p>
+                        <h4 class="font-bold mb-3">Key Highlights:</h4>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                <span>Novel binding mechanism to a previously undruggable target</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                <span>Potential for activity across multiple tumor types</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                <span>Early data suggests synergistic effects with immune checkpoint inhibitors</span>
+                            </li>
+                        </ul>
+                        <button class="program-details-btn w-full bg-primary hover:bg-primary-dark text-white font-medium py-2 px-4 rounded-md transition-all-300" data-program="hyg-404">View Detailed Information</button>
+                    </div>
+                </div>
+                
+                <!-- HYG-505 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden program-card transition-all-300" data-aos="fade-up" data-aos-delay="500">
+                    <div class="bg-primary text-white p-6">
+                        <h3 class="text-2xl font-bold mb-2">HYG-505</h3>
+                        <p class="text-lg">Neurological Disorders</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-primary-light bg-opacity-20 rounded-full flex items-center justify-center mr-4">
+                                <i class="fa fa-flask text-primary text-2xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold">Current Phase: Discovery</p>
+                                <p class="text-gray-600">Expected Preclinical: Q4 2027</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-6">HYG-505 is a novel approach to treating neurodegenerative diseases by targeting neuroinflammation and promoting neuronal survival. It is initially being developed for Alzheimer's disease and Parkinson's disease.</p>
+                        <h4 class="font-bold mb-3">Key Highlights:</h4>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                <span>Blood-brain barrier permeable small molecule</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                <span>Multiple mechanisms: anti-inflammatory and neuroprotective</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                <span>Preclinical data shows improvement in cognitive function</span>
+                            </li>
+                        </ul>
+                        <button class="program-details-btn w-full bg-primary hover:bg-primary-dark text-white font-medium py-2 px-4 rounded-md transition-all-300" data-program="hyg-505">View Detailed Information</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clinical Trials Section -->
+    <section class="py-20 bg-light-gray">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold uppercase mb-4">Clinical Trials</h2>
+                <p class="text-lg max-w-3xl mx-auto">Participate in advancing medical science</p>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-lg p-8" data-aos="fade-up" data-aos-delay="100">
+                <h3 class="text-2xl font-bold mb-6">Active Clinical Trials</h3>
+                
+                <div class="mb-8 border-b border-gray-200 pb-8">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between mb-6">
+                        <div>
+                            <h4 class="text-xl font-bold mb-2">HYG-101-CL-002</h4>
+                            <p class="text-gray-700">A Phase 2, Randomized, Double-Blind, Placebo-Controlled Study of HYG-101 in Patients with Moderate to Severe Rheumatoid Arthritis</p>
+                        </div>
+                        <div class="mt-4 md:mt-0">
+                            <span class="bg-yellow-100 text-yellow-800 text-sm font-medium px-3 py-1 rounded-full">Recruiting</span>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                        <div>
+                            <p class="text-gray-500 text-sm mb-1">Study Type</p>
+                            <p class="font-medium">Interventional</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-500 text-sm mb-1">Study Phase</p>
+                            <p class="font-medium">Phase 2</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-500 text-sm mb-1">Enrollment</p>
+                            <p class="font-medium">200 participants</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col md:flex-row md:items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm mb-1">Locations</p>
+                            <p class="font-medium">Multiple sites across the United States and Europe</p>
+                        </div>
+                        <a href="#" class="mt-4 md:mt-0 bg-primary hover:bg-primary-dark text-white font-medium py-2 px-6 rounded-md transition-all-300 inline-block">Learn More</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between mb-6">
+                        <div>
+                            <h4 class="text-xl font-bold mb-2">HYG-202-CL-001</h4>
+                            <p class="text-gray-700">A Phase 1, First-in-Human, Randomized, Double-Blind, Placebo-Controlled Study to Evaluate the Safety, Tolerability, and Pharmacokinetics of HYG-202 in Healthy Volunteers and Patients with Systemic Lupus Erythematosus</p>
+                        </div>
+                        <div class="mt-4 md:mt-0">
+                            <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Active, Not Recruiting</span>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                        <div>
+                            <p class="text-gray-500 text-sm mb-1">Study Type</p>
+                            <p class="font-medium">Interventional</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-500 text-sm mb-1">Study Phase</p>
+                            <p class="font-medium">Phase 1</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-500 text-sm mb-1">Enrollment</p>
+                            <p class="font-medium">80 participants</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col md:flex-row md:items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm mb-1">Locations</p>
+                            <p class="font-medium">Clinical research centers in the United States</p>
+                        </div>
+                        <a href="#" class="mt-4 md:mt-0 bg-primary hover:bg-primary-dark text-white font-medium py-2 px-6 rounded-md transition-all-300 inline-block">Learn More</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <a href="#" class="bg-white border-2 border-primary text-primary hover:bg-primary hover:text-white font-medium py-3 px-8 rounded-md transition-all-300 inline-block">View All Clinical Trials</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pipeline Milestones Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold uppercase mb-4">Pipeline Milestones</h2>
+                <p class="text-lg max-w-3xl mx-auto">Key upcoming events in our development timeline</p>
+            </div>
+            
+            <div class="relative">
+                <!-- Timeline Line -->
+                <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-primary-light"></div>
+                
+                <!-- Milestones -->
+                <div class="space-y-12">
+                    <!-- Milestone 1 -->
+                    <div class="flex flex-col md:flex-row items-center" data-aos="fade-up" data-aos-delay="100">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+                            <h3 class="text-xl font-bold mb-2">HYG-101 Phase 2 Topline Results</h3>
+                            <p class="text-gray-700 mb-4">Completion of the Phase 2 clinical trial of HYG-101 in rheumatoid arthritis and release of topline efficacy and safety data.</p>
+                            <p class="text-primary font-bold">Q2 2027</p>
+                        </div>
+                        <div class="z-10 w-12 h-12 bg-primary rounded-full flex items-center justify-center mb-6 md:mb-0">
+                            <i class="fa fa-flask text-white text-xl"></i>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12 md:text-left">
+                            <div class="bg-light-gray p-6 rounded-lg">
+                                <p class="font-bold mb-2">Impact</p>
+                                <p class="text-gray-700">Positive results would support advancement to Phase 3 trials and potential partnership discussions with larger pharmaceutical companies.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Milestone 2 -->
+                    <div class="flex flex-col md:flex-row items-center" data-aos="fade-up" data-aos-delay="200">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0 order-1 md:order-1">
+                            <div class="bg-light-gray p-6 rounded-lg">
+                                <p class="font-bold mb-2">Impact</p>
+                                <p class="text-gray-700">Successful completion would enable initiation of Phase 1 clinical trials and validate our approach to targeting autoimmune diseases.</p>
+                            </div>
+                        </div>
+                        <div class="z-10 w-12 h-12 bg-primary rounded-full flex items-center justify-center mb-6 md:mb-0 order-2 md:order-2">
+                            <i class="fa fa-file-text-o text-white text-xl"></i>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12 md:text-left order-3 md:order-3">
+                            <h3 class="text-xl font-bold mb-2">HYG-202 Phase 1 Complete</h3>
+                            <p class="text-gray-700 mb-4">Completion of the first-in-human Phase 1 trial of HYG-202 in healthy volunteers and SLE patients, establishing safety and初步 pharmacokinetics.</p>
+                            <p class="text-primary font-bold">Q4 2026</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Milestone 3 -->
+                    <div class="flex flex-col md:flex-row items-center" data-aos="fade-up" data-aos-delay="300">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+                            <h3 class="text-xl font-bold mb-2">HYG-303 IND Filing</h3>
+                            <p class="text-gray-700 mb-4">Submission of an Investigational New Drug (IND) application to the FDA for HYG-303 for the treatment of idiopathic pulmonary fibrosis.</p>
+                            <p class="text-primary font-bold">Q1 2027</p>
+                        </div>
+                        <div class="z-10 w-12 h-12 bg-primary rounded-full flex items-center justify-center mb-6 md:mb-0">
+                            <i class="fa fa-upload text-white text-xl"></i>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12 md:text-left">
+                            <div class="bg-light-gray p-6 rounded-lg">
+                                <p class="font-bold mb-2">Impact</p>
+                                <p class="text-gray-700">Successful IND clearance would allow initiation of Phase 1 clinical trials and represent a significant milestone for our fibrosis program.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Milestone 4 -->
+                    <div class="flex flex-col md:flex-row items-center" data-aos="fade-up" data-aos-delay="400">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0 order-1 md:order-1">
+                            <div class="bg-light-gray p-6 rounded-lg">
+                                <p class="font-bold mb-2">Impact</p>
+                                <p class="text-gray-700">Advancement to preclinical development would validate our novel approach to targeting previously undruggable cancer pathways.</p>
+                            </div>
+                        </div>
+                        <div class="z-10 w-12 h-12 bg-primary rounded-full flex items-center justify-center mb-6 md:mb-0 order-2 md:order-2">
+                            <i class="fa fa-flask text-white text-xl"></i>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12 md:text-left order-3 md:order-3">
+                            <h3 class="text-xl font-bold mb-2">HYG-404 Preclinical Candidate Selection</h3>
+                            <p class="text-gray-700 mb-4">Selection of a preclinical development candidate for HYG-404 based on comprehensive efficacy and safety profiling in oncology models.</p>
+                            <p class="text-primary font-bold">Q3 2027</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="py-20 bg-primary-dark text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold uppercase mb-6" data-aos="fade-up">Partner With Us</h2>
+            <p class="text-xl mb-10 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">Explore collaboration opportunities with Hygtia Therapeutics to advance innovative therapies</p>
+            <a href="contact.html" class="bg-white text-primary hover:bg-gray-100 font-medium py-3 px-8 rounded-md transition-all-300 inline-block" data-aos="fade-up" data-aos-delay="200">Contact Us</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-gray text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="text-primary text-3xl font-bold">hygtia</div>
+                        <div class="text-white text-xs ml-1">THERAPEUTICS</div>
+                    </div>
+                    <p class="text-gray-400 mb-6">Pioneering transformative therapies to address unmet medical needs.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-primary transition-all-300">
+                            <i class="fa fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-all-300">
+                            <i class="fa fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-all-300">
+                            <i class="fa fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-all-300">
+                            <i class="fa fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6 uppercase">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-primary transition-all-300">Home</a></li>
+                        <li><a href="science.html" class="text-gray-400 hover:text-primary transition-all-300">Our Science</a></li>
+                        <li><a href="pipeline.html" class="text-gray-400 hover:text-primary transition-all-300">Our Pipeline</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-all-300">About Us</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-primary transition-all-300">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6 uppercase">Contact</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker text-primary mt-1 mr-3"></i>
+                            <span class="text-gray-400">123 Innovation Way, Suite 450<br>Cambridge, MA 02142, USA</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-envelope text-primary mr-3"></i>
+                            <a href="mailto:info@hygtia.com" class="text-gray-400 hover:text-primary transition-all-300">info@hygtia.com</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-phone text-primary mr-3"></i>
+                            <a href="tel:+16175551234" class="text-gray-400 hover:text-primary transition-all-300">+1 (617) 555-1234</a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6 uppercase">Legal</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-all-300">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-all-300">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-all-300">Cookie Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-all-300">Legal Notices</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+                <p class="text-gray-500">&copy; 2026 Hygtia Therapeutics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Program Details Modal -->
+    <div id="program-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+                <h3 id="modal-title" class="text-2xl font-bold">Program Details</h3>
+                <button id="close-modal" class="text-gray-500 hover:text-gray-700 focus:outline-none">
+                    <i class="fa fa-times text-xl"></i>
+                </button>
+            </div>
+            <div id="modal-content" class="p-6">
+                <!-- Content will be dynamically inserted here -->
+            </div>
+            <div class="p-6 border-t border-gray-200 flex justify-end">
+                <button id="close-modal-btn" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-6 rounded-md transition-all-300">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize AOS Animation Library
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true
+            });
+            
+            // Mobile Menu Toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // Smooth Scrolling for Anchor Links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        if (!mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                        }
+                    }
+                });
+            });
+            
+            // Active Navigation Link Highlighting
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            window.addEventListener('scroll', function() {
+                let current = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (window.pageYOffset >= sectionTop - 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}` || 
+                        (current === '' && link.getAttribute('href') === 'pipeline.html')) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+            
+            // Program Details Modal
+            const modal = document.getElementById('program-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalContent = document.getElementById('modal-content');
+            const closeModal = document.getElementById('close-modal');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const programButtons = document.querySelectorAll('.program-details-btn');
+            
+            // Program Details Data
+            const programDetails = {
+                'hyg-101': {
+                    title: 'HYG-101 - Inflammatory Diseases',
+                    content: `
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">Overview</h4>
+                                <p class="text-gray-700">HYG-101 is a novel small molecule inhibitor that targets a key enzyme in the inflammatory pathway. By selectively inhibiting this enzyme, HYG-101 reduces the production of pro-inflammatory cytokines, thereby decreasing inflammation and tissue damage in affected joints and other tissues.</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">Clinical Development</h4>
+                                <div class="relative pl-8 border-l-2 border-primary">
+                                    <div class="mb-6">
+                                        <div class="absolute left-0 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full"></div>
+                                        <h5 class="font-bold mb-1">Phase 1 (Completed)</h5>
+                                        <p class="text-gray-700">A randomized, double-blind, placebo-controlled study in 48 healthy volunteers and 24 patients with rheumatoid arthritis. The study demonstrated safety, tolerability, and初步 efficacy signals.</p>
+                                        <p class="text-sm text-gray-500 mt-1">Completed: Q4 2025</p>
+                                    </div>
+                                    <div class="mb-6">
+                                        <div class="absolute left-0 transform -translate-x-1/2 w-4 h-4 bg-yellow-400 rounded-full"></div>
+                                        <h5 class="font-bold mb-1">Phase 2 (Ongoing)</h5>
+                                        <p class="text-gray-700">A randomized, double-blind, placebo-controlled study in 200 patients with moderate to severe rheumatoid arthritis. The primary endpoint is the proportion of patients achieving ACR20 response at Week 12.</p>
+                                        <p class="text-sm text-gray-500 mt-1">Expected Completion: Q2 2027</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">Mechanism of Action</h4>
+                                <p class="text-gray-700 mb-4">HYG-101 selectively inhibits the activity of interleukin-1 receptor-associated kinase 4 (IRAK4), a key mediator in the Toll-like receptor (TLR) and interleukin-1 receptor (IL-1R) signaling pathways. By blocking IRAK4, HYG-101 reduces the production of multiple pro-inflammatory cytokines, including IL-1β, IL-6, and TNF-α.</p>
+                                <img src="https://p11-doubao-search-sign.byteimg.com/labis/069938f515f5e3946d730a00816603ac~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787453777&x-signature=WrXSqI6Mok%2BmGFYL8%2FqtSg3T8U8%3D" alt="Mechanism of Action" class="w-full rounded-lg">
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">Potential Indications</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="bg-light-gray p-4 rounded-lg">
+                                        <p class="font-bold mb-1">Rheumatoid Arthritis</p>
+                                        <p class="text-gray-700">Primary indication currently in Phase 2 clinical trials</p>
+                                    </div>
+                                    <div class="bg-light-gray p-4 rounded-lg">
+                                        <p class="font-bold mb-1">Psoriatic Arthritis</p>
+                                        <p class="text-gray-700">Planned Phase 2 trials in 2027</p>
+                                    </div>
+                                    <div class="bg-light-gray p-4 rounded-lg">
+                                        <p class="font-bold mb-1">Ankylosing Spondylitis</p>
+                                        <p class="text-gray-700">Preclinical evaluation ongoing</p>
+                                    </div>
+                                    <div class="bg-light-gray p-4 rounded-lg">
+                                        <p class="font-bold mb-1">Inflammatory Bowel Disease</p>
+                                        <p class="text-gray-700">Preclinical evaluation ongoing</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">Key Advantages</h4>
+                                <ul class="space-y-2">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>Novel mechanism of action with potential for superior efficacy compared to existing therapies</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>Oral administration with potential for once-daily dosing</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>Favorable safety profile observed in Phase 1 trials</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>Potential for use in multiple inflammatory conditions</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    `
+                },
+                'hyg-202': {
+                    title: 'HYG-202 - Autoimmune Disorders',
+                    content: `
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">Overview</h4>
+                                <p class="text-gray-700">HYG-202 is a humanized monoclonal antibody that selectively targets B-cell activating factor (BAFF), a protein that plays a critical role in the survival and maturation of B cells. By inhibiting BAFF, HYG-202 reduces the number of autoreactive B cells, which are responsible for producing autoantibodies in autoimmune diseases.</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">Clinical Development</h4>
+                                <div class="relative pl-8 border-l-2 border-primary">
+                                    <div class="mb-6">
+                                        <div class="absolute left-0 transform -translate-x-1/2 w-4 h-4 bg-blue-500 rounded-full"></div>
+                                        <h5 class="font-bold mb-1">Phase 1 (Ongoing)</h5>
+                                        <p class="text-gray-700">A first-in-human, randomized, double-blind, placebo-controlled study in 40 healthy volunteers and 40 patients with systemic lupus erythematosus. The study is evaluating safety, tolerability, pharmacokinetics, and初步 efficacy.</p>
+                                        <p class="text-sm text-gray-500 mt-1">Expected Completion: Q4 2026</p>
+                                    </div>
+                                    <div>
+                                        <div class="absolute left-0 transform -translate-x-1/2 w-4 h-4 bg-gray-300 rounded-full"></div>
+                                        <h5 class="font-bold mb-1">Phase 2 (Planned)</h5>
+                                        <p class="text-gray-700">A randomized, double-blind, placebo-controlled study in patients with systemic lupus erythematosus is planned to begin in 2027, pending positive Phase 1 results.</p>
+                                        <p class="text-sm text-gray-500 mt-1">Expected Start: Q1 2028</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">Mechanism of Action</h4>
+                                <p class="text-gray-700 mb-4">HYG-202 binds to BAFF with high affinity, preventing it from interacting with its receptors on B cells. This inhibits the survival and maturation of B cells, particularly autoreactive B cells that produce autoantibodies. The reduction in autoreactive B cells leads to decreased autoantibody production and reduced immune complex formation, which are key drivers of tissue damage in autoimmune diseases.</p>
+                                <img src="https://p11-doubao-search-sign.byteimg.com/labis/069938f515f5e3946d730a00816603ac~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787453777&x-signature=WrXSqI6Mok%2BmGFYL8%2FqtSg3T8U8%3D" alt="Mechanism of Action" class="w-full rounded-lg">
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">Potential Indications</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="bg-light-gray p-4 rounded-lg">
+                                        <p class="font-bold mb-1">Systemic Lupus Erythematosus</p>
+                                        <p class="text-gray-700">Primary indication currently in Phase 1 clinical trials</p>
+                                    </div>
+                                    <div class="bg-light-gray p-4 rounded-lg">
+                                        <p class="font-bold mb-1">Rheumatoid Arthritis</p>
+                                        <p class="text-gray-700">Preclinical evaluation ongoing</p>
+                                    </div>
+                                    <div class="bg-light-gray p-4 rounded-lg">
+                                        <p class="font-bold mb-1">Sjögren's Syndrome</p>
+                                        <p class="text-gray-700">Preclinical evaluation ongoing</p>
+                                    </div>
+                                    <div class="bg-light-gray p-4 rounded-lg">
+                                        <p class="font-bold mb-1">Multiple Sclerosis</p>
+                                        <p class="text-gray-700">Preclinical evaluation ongoing</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">Key Advantages</h4>
+                                <ul class="space-y-2">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>Highly selective binding to BAFF with minimal off-target effects</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>Potential for quarterly dosing regimen, improving patient compliance</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>Preclinical data showed significant reduction in autoantibody production</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>Potential for use in multiple autoimmune conditions</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    `
+                },
+                'hyg-303': {
+                    title: 'HYG-303 - Fibrotic Diseases',
+                    content: `
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">Overview</h4>
+                                <p class="text-gray-700">HYG-303 is a novel small molecule inhibitor of transforming growth factor-beta (TGF-β) receptor kinase, which plays a central role in the development of fibrosis. By selectively inhibiting TGF-β signaling, HYG-303 prevents the activation of fibroblasts and the excessive deposition of extracellular matrix proteins that characterize fibrotic diseases.</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">Preclinical Development</h4>
+                                <div class="relative pl-8 border-l-2 border-primary">
+                                    <div class="mb-6">
+                                        <div class="absolute left-0 transform -translate-x-1/2 w-4 h-4 bg-primary-light rounded-full"></div>
+                                        <h5 class="font-bold mb-1">Preclinical (Ongoing)</h5>
+                                        <p class="text-gray-700">Comprehensive preclinical studies are underway to evaluate the efficacy of HYG-303 in multiple animal models of fibrosis, including pulmonary fibrosis, liver cirrhosis, and kidney fibrosis. Toxicology studies are also being conducted in preparation for IND filing.</p>
+                                        <p class="text-sm text-gray-500 mt-1">Expected Completion: Q4 2026</p>
+                                    </div>
+                                    <div>
+                                        <div class="absolute left-0 transform -translate-x-1/2 w-4 h-4 bg-gray-300 rounded-full"></div>
+                                        <h5 class="font-bold mb-1">Phase 1 (Planned)</h5>
+                                        <p class="text-gray-700">A first-in-human Phase 1 trial in healthy volunteers is planned to begin following IND clearance, with subsequent studies in patients with idiopathic pulmonary fibrosis.</p>
+                                        <p class="text-sm text-gray-500 mt-1">Expected Start: Q2 2027</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">Mechanism of Action</h4>
+                                <p class="text-gray-700 mb-4">HYG-303 selectively inhibits the activity of TGF-β type I receptor kinase (ALK5), blocking downstream signaling pathways that promote fibrosis. This inhibition prevents the activation of fibroblasts into myofibroblasts, reduces the production of extracellular matrix proteins such as collagen, and inhibits the expression of pro-fibrotic genes. Importantly, HYG-303 has demonstrated the ability to reverse established fibrosis in preclinical models, suggesting potential for disease modification.</p>
+                                <img src="https://p11-doubao-search-sign.byteimg.com/labis/069938f515f5e3946d730a00816603ac~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787453777&x-signature=WrXSqI6Mok%2BmGFYL8%2FqtSg3T8U8%3D" alt="Mechanism of Action" class="w-full rounded-lg">
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">Potential Indications</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="bg-light-gray p-4 rounded-lg">
+                                        <p class="font-bold mb-1">Idiopathic Pulmonary Fibrosis</p>
+                                        <p class="text-gray-700">Primary indication for initial clinical development</p>
+                                    </div>
+                                    <div class="bg-light-gray p-4 rounded-lg">
+                                        <p class="font-bold mb-1">Non-Alcoholic Steatohepatitis (NASH) with Fibrosis</p>
+                                        <p class="text-gray-700">Preclinical evaluation ongoing</p>
+                                    </div>
+                                    <div class="bg-light-gray p-4 rounded-lg">
+                                        <p class="font-bold mb-1">Chronic Kidney Disease with Fibrosis</p>
+                                        <p class="text-gray-700">Preclinical evaluation ongoing</p>
+                                    </div>
+                                    <div class="bg-light-gray p-4 rounded-lg">
+                                        <p class="font-bold mb-1">Systemic Sclerosis</p>
+                                        <p class="text-gray-700">Preclinical evaluation ongoing</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">Key Advantages</h4>
+                                <ul class="space-y-2">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>Demonstrated ability to reverse established fibrosis in preclinical models</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>Selective targeting of TGF-β signaling with improved safety profile compared to earlier compounds</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>Oral bioavailability with potential for once-daily dosing</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>Potential for use in multiple fibrotic conditions with high unmet medical need</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    `
+                },
+                'hyg-404': {
+                    title: 'HYG-404 - Oncology',
+                    content: `
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">Overview</h4>
+                                <p class="text-gray-700">HYG-404 is a novel small molecule inhibitor targeting a previously undruggable oncogenic driver that is mutated or overexpressed in multiple tumor types. Using our proprietary drug discovery platform, we have identified a unique binding mechanism that allows selective inhibition of this target, potentially providing a new therapeutic approach for patients with limited treatment options.</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">Discovery & Preclinical Development</h4>
+                                <div class="relative pl-8 border-l-2 border-primary">
+                                    <div class="mb-6">
+                                        <div class="absolute left-0 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full"></div>
+                                        <h5 class="font-bold mb-1">Discovery (Ongoing)</h5>
+                                        <p class="text-gray-700">Lead optimization activities are currently focused on improving potency, selectivity, and drug-like properties. Multiple promising candidates are being evaluated in cellular and animal models of cancer.</p>
+                                        <p class="text-sm text-gray-500 mt-1">Expected Candidate Selection: Q3 2027</p>
+                                    </div>
+                                    <div>
+                                        <div class="absolute left-0 transform -translate-x-1/2 w-4 h-4 bg-gray-300 rounded-full"></div>
+                                        <h5 class="font-bold mb-1">Preclinical (Planned)</h5>
+                                        <p class="text-gray-700">Comprehensive preclinical studies will be conducted following candidate selection to evaluate efficacy, safety, and pharmacokinetics in preparation for IND filing.</p>
+                                        <p class="text-sm text-gray-500 mt-1">Expected Start: Q4 2027</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">Mechanism of Action</h4>
+                                <p class="text-gray-700 mb-4">HYG-404 targets a transcription factor that plays a critical role in promoting cancer cell survival, proliferation, and resistance to therapy. Unlike traditional approaches that have failed to effectively target this protein, our proprietary technology enables selective binding to a previously unexploited pocket on the protein surface. This binding inhibits the protein's ability to interact with DNA and other proteins, thereby blocking its oncogenic activity.</p>
+                                <img src="https://p11-doubao-search-sign.byteimg.com/labis/069938f515f5e3946d730a00816603ac~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787453777&x-signature=WrXSqI6Mok%2BmGFYL8%2FqtSg3T8U8%3D" alt="Mechanism of Action" class="w-full rounded-lg">
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">Potential Indications</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="bg-light-gray p-4 rounded-lg">
+                                        <p class="font-bold mb-1">Triple-Negative Breast Cancer</p>
+                                        <p class="text-gray-700">Primary focus based on genomic profiling and preclinical data</p>
+                                    </div>
+                                    <div class="bg-light-gray p-4 rounded-lg">
+                                        <p class="font-bold mb-1">Ovarian Cancer</p>
+                                        <p class="text-gray-700">Early evaluation based on target expression patterns</p>
+                                    </div>
+                                    <div class="bg-light-gray p-4 rounded-lg">
+                                        <p class="font-bold mb-1">Pancreatic Cancer</p>
+                                        <p class="text-gray-700">Early evaluation based on target expression patterns</p>
+                                    </div>
+                                    <div class="bg-light-gray p-4 rounded-lg">
+                                        <p class="font-bold mb-1">Non-Small Cell Lung Cancer</p>
+                                        <p class="text-gray-700">Early evaluation based on target expression patterns</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">Key Advantages</h4>
+                                <ul class="space-y-2">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>Novel binding mechanism to a previously undruggable target</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>Potential for activity across multiple tumor types with high unmet need</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>Early data suggests synergistic effects with immune checkpoint inhibitors</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>Potential to overcome resistance mechanisms observed with current therapies</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    `
+                },
+                'hyg-505': {
+                    title: 'HYG-505 - Neurological Disorders',
+                    content: `
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">Overview</h4>
+                                <p class="text-gray-700">HYG-505 is a novel small molecule designed to address both neuroinflammation and neurodegeneration in neurological disorders. It targets a specific receptor expressed on microglia and astrocytes, the primary immune cells of the central nervous system, modulating their activation and reducing the production of pro-inflammatory factors while promoting neuroprotective pathways.</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">Discovery & Preclinical Development</h4>
+                                <div class="relative pl-8 border-l-2 border-primary">
+                                    <div class="mb-6">
+                                        <div class="absolute left-0 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full"></div>
+                                        <h5 class="font-bold mb-1">Discovery (Ongoing)</h5>
+                                        <p class="text-gray-700">Hit-to-lead optimization is currently underway, with a focus on improving blood-brain barrier penetration, potency, and selectivity. Multiple candidates are being evaluated in cellular models of neuroinflammation and neurodegeneration.</p>
+                                        <p class="text-sm text-gray-500 mt-1">Expected Candidate Selection: Q4 2027</p>
+                                    </div>
+                                    <div>
+                                        <div class="absolute left-0 transform -translate-x-1/2 w-4 h-4 bg-gray-300 rounded-full"></div>
+                                        <h5 class="font-bold mb-1">Preclinical (Planned)</h5>
+                                        <p class="text-gray-700">Comprehensive preclinical studies will be conducted following candidate selection to evaluate efficacy in animal models of neurodegenerative diseases, as well as safety and pharmacokinetics.</p>
+                                        <p class="text-sm text-gray-500 mt-1">Expected Start: Q1 2028</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">Mechanism of Action</h4>
+                                <p class="text-gray-700 mb-4">HYG-505 acts through a dual mechanism of action: 1) it inhibits the activation of microglia and astrocytes, reducing the production of pro-inflammatory cytokines and reactive oxygen species that contribute to neuronal damage; and 2) it promotes the production of neurotrophic factors that support neuronal survival and function. This dual approach addresses both the inflammatory and degenerative components of neurological disorders, potentially slowing or halting disease progression.</p>
+                                <img src="https://p11-doubao-search-sign.byteimg.com/labis/069938f515f5e3946d730a00816603ac~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787453777&x-signature=WrXSqI6Mok%2BmGFYL8%2FqtSg3T8U8%3D" alt="Mechanism of Action" class="w-full rounded-lg">
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">Potential Indications</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="bg-light-gray p-4 rounded-lg">
+                                        <p class="font-bold mb-1">Alzheimer's Disease</p>
+                                        <p class="text-gray-700">Primary focus based on preclinical data and target biology</p>
+                                    </div>
+                                    <div class="bg-light-gray p-4 rounded-lg">
+                                        <p class="font-bold mb-1">Parkinson's Disease</p>
+                                        <p class="text-gray-700">Early evaluation based on target expression and pathway involvement</p>
+                                    </div>
+                                    <div class="bg-light-gray p-4 rounded-lg">
+                                        <p class="font-bold mb-1">Multiple Sclerosis</p>
+                                        <p class="text-gray-700">Early evaluation based on target expression and pathway involvement</p>
+                                    </div>
+                                    <div class="bg-light-gray p-4 rounded-lg">
+                                        <p class="font-bold mb-1">Amyotrophic Lateral Sclerosis</p>
+                                        <p class="text-gray-700">Early evaluation based on target expression and pathway involvement</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">Key Advantages</h4>
+                                <ul class="space-y-2">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>Blood-brain barrier permeable small molecule with potential for oral administration</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>Dual mechanism addressing both neuroinflammation and neurodegeneration</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>Preclinical data shows improvement in cognitive function and motor performance</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>Potential for use across multiple neurological disorders with high unmet need</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    `
+                }
+            };
+            
+            // Open Modal
+            programButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const program = this.getAttribute('data-program');
+                    const details = programDetails[program];
+                    
+                    if (details) {
+                        modalTitle.textContent = details.title;
+                        modalContent.innerHTML = details.content;
+                        modal.classList.remove('hidden');
+                        document.body.style.overflow = 'hidden';
+                    }
+                });
+            });
+            
+            // Close Modal
+            function closeModalFunc() {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+            
+            closeModal.addEventListener('click', closeModalFunc);
+            closeModalBtn.addEventListener('click', closeModalFunc);
+            
+            // Close Modal on Outside Click
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeModalFunc();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

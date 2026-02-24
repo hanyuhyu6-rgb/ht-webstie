@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Science & Technology - Hygtia Therapeutics</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#7CB342',
+                        'primary-dark': '#558B2F',
+                        'primary-light': '#AED581',
+                        'dark-gray': '#333333',
+                        'light-gray': '#F5F5F5'
+                    },
+                    fontFamily: {
+                        sans: ['Helvetica', 'Arial', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .transition-all-300 {
+                transition: all 0.3s ease;
+            }
+            .nav-link.active {
+                border-bottom: 2px solid #7CB342;
+                color: #7CB342;
+            }
+        }
+        
+        /* Custom Styles */
+        body {
+            font-family: Helvetica, Arial, sans-serif;
+        }
+        
+        .hero-bg {
+            background-image: url('https://p26-doubao-search-sign.byteimg.com/labis/d2b25eb99e3f566521b05a1b54a5a0b3~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787453777&x-signature=t%2Fd1xWmqUG2D8hc28ikkRJvSKZk%3D');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .tech-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .research-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .mechanism-bg {
+            background-color: #f0f7e6;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%237cb342' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="bg-white text-dark-gray">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center">
+                    <div class="text-primary text-3xl font-bold">hygtia</div>
+                    <div class="text-dark-gray text-xs ml-1">THERAPEUTICS</div>
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-sm uppercase font-medium py-2 transition-all-300">Home</a>
+                    <a href="science.html" class="nav-link active text-sm uppercase font-medium py-2 transition-all-300">Our Science</a>
+                    <a href="pipeline.html" class="nav-link text-sm uppercase font-medium py-2 transition-all-300">Our Pipeline</a>
+                    <a href="#" class="nav-link text-sm uppercase font-medium py-2 transition-all-300">About Us</a>
+                    <a href="contact.html" class="nav-link text-sm uppercase font-medium py-2 transition-all-300">Contact</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-dark-gray focus:outline-none">
+                        <i class="fa fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="md:hidden hidden pt-4 pb-2">
+                <a href="index.html" class="block py-2 text-sm uppercase font-medium">Home</a>
+                <a href="science.html" class="block py-2 text-sm uppercase font-medium text-primary">Our Science</a>
+                <a href="pipeline.html" class="block py-2 text-sm uppercase font-medium">Our Pipeline</a>
+                <a href="#" class="block py-2 text-sm uppercase font-medium">About Us</a>
+                <a href="contact.html" class="block py-2 text-sm uppercase font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg h-screen flex items-center">
+        <div class="container mx-auto px-4 hero-content">
+            <div class="max-w-3xl" data-aos="fade-right" data-aos-duration="1000">
+                <h1 class="text-white text-5xl md:text-6xl font-bold uppercase mb-6 text-shadow">Hygtia Science & Technology</h1>
+                <p class="text-white text-xl mb-8 text-shadow">Pioneering novel therapeutics through targeted innovation</p>
+                <a href="#approach" class="bg-primary hover:bg-primary-dark text-white font-medium py-3 px-8 rounded-md transition-all-300 inline-block">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Approach Section -->
+    <section id="approach" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right">
+                    <h2 class="text-3xl font-bold uppercase mb-6">Our Unique Approach</h2>
+                    <p class="text-lg mb-6">Hygtia Therapeutics employs a multidisciplinary approach to drug discovery and development, combining cutting-edge technologies with deep scientific expertise to create transformative therapies.</p>
+                    <p class="text-lg mb-6">Our proprietary platform enables the identification and validation of novel targets, the discovery of selective molecules, and the development of optimized formulations for enhanced delivery and efficacy.</p>
+                    <p class="text-lg">We are committed to advancing the frontiers of science to address unmet medical needs and improve patients' lives.</p>
+                </div>
+                <div class="md:w-1/2 md:pl-12" data-aos="fade-left">
+                    <div class="mechanism-bg rounded-lg p-8 shadow-lg">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/labis/069938f515f5e3946d730a00816603ac~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787453777&x-signature=WrXSqI6Mok%2BmGFYL8%2FqtSg3T8U8%3D" alt="Mechanism of action" class="w-full rounded-lg mb-6">
+                        <h3 class="text-xl font-bold mb-4 text-center">Targeted Mechanism of Action</h3>
+                        <p class="text-gray-700 text-center">Our therapies precisely target specific biological pathways to maximize efficacy while minimizing side effects.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technological Platform Section -->
+    <section class="py-20 bg-light-gray">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold uppercase mb-4">Technological Platform</h2>
+                <p class="text-lg max-w-3xl mx-auto">Our integrated technology platforms drive our drug discovery and development efforts</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-md p-6 tech-card transition-all-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-primary-light bg-opacity-20 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-dna text-primary text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Target Identification</h3>
+                    <p class="text-gray-700 mb-6">Advanced genomics and proteomics technologies to identify novel therapeutic targets with high specificity and efficacy.</p>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                            <span>High-throughput screening</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                            <span>AI-driven target prediction</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                            <span>Functional genomics</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                            <span>Structural biology</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-6 tech-card transition-all-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-primary-light bg-opacity-20 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-flask text-primary text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Molecule Discovery</h3>
+                    <p class="text-gray-700 mb-6">Proprietary screening platforms and AI-driven design to discover and optimize small molecules and biologics.</p>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                            <span>Computer-aided drug design</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                            <span>Medicinal chemistry</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                            <span>Protein engineering</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                            <span>Structure-based design</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-6 tech-card transition-all-300" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-primary-light bg-opacity-20 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-medkit text-primary text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Formulation & Delivery</h3>
+                    <p class="text-gray-700 mb-6">Innovative delivery systems to enhance bioavailability, target specificity, and patient compliance.</p>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                            <span>Nanoparticle technology</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                            <span>Targeted delivery systems</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                            <span>Sustained release formulations</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                            <span>Oral bioavailability enhancement</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Focus Areas Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold uppercase mb-4">Research Focus Areas</h2>
+                <p class="text-lg max-w-3xl mx-auto">Addressing critical unmet needs in key therapeutic areas</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-lg overflow-hidden shadow-md research-card transition-all-300" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://p26-doubao-search-sign.byteimg.com/ecom-shop-material/jpeg_m_752d48e19bd5f86dc47cbfd7fe7ee828_sx_151003_www800-800~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787453777&x-signature=x9WrGM7JS14zNqYzccaMv%2BtxwD4%3D" alt="Autoimmune" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Autoimmune</h3>
+                        <p class="text-gray-700">Developing therapies to modulate immune responses and treat autoimmune diseases such as rheumatoid arthritis, lupus, and multiple sclerosis.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg overflow-hidden shadow-md research-card transition-all-300" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://p11-doubao-search-sign.byteimg.com/ecom-shop-material/jpeg_m_8fa333236fbf9c7e53db1591d8423006_sx_120684_www800-800~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787453777&x-signature=a7FSjsZoj611tS0RRq2YrefhGB0%3D" alt="Oncology" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Oncology</h3>
+                        <p class="text-gray-700">Targeting cancer pathways with novel therapeutics to improve patient outcomes in solid tumors and hematological malignancies.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg overflow-hidden shadow-md research-card transition-all-300" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://p11-doubao-search-sign.byteimg.com/labis/069938f515f5e3946d730a00816603ac~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787453777&x-signature=WrXSqI6Mok%2BmGFYL8%2FqtSg3T8U8%3D" alt="Inflammation" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Inflammation</h3>
+                        <p class="text-gray-700">Creating treatments to reduce chronic inflammation and its associated diseases, including inflammatory bowel disease and psoriasis.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg overflow-hidden shadow-md research-card transition-all-300" data-aos="fade-up" data-aos-delay="400">
+                    <img src="https://p26-doubao-search-sign.byteimg.com/labis/d2b25eb99e3f566521b05a1b54a5a0b3~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787453777&x-signature=t%2Fd1xWmqUG2D8hc28ikkRJvSKZk%3D" alt="Neurological" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Neurological</h3>
+                        <p class="text-gray-700">Exploring novel approaches to treat neurodegenerative and neurological disorders, including Alzheimer's disease and Parkinson's disease.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scientific Team Section -->
+    <section class="py-20 bg-light-gray">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold uppercase mb-4">Our Scientific Team</h2>
+                <p class="text-lg max-w-3xl mx-auto">World-class experts dedicated to advancing science and improving patients' lives</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://p11-doubao-search-sign.byteimg.com/labis/d0783e3f94b08968efc25aa41aae3f1c~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787453777&x-signature=AKpoxkXoIIKUBGdd27x6FctZ7SE%3D" alt="Dr. John Smith" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-1">Dr. John Smith, Ph.D.</h3>
+                        <p class="text-primary mb-4">Chief Scientific Officer</p>
+                        <p class="text-gray-700 mb-4">Former lead scientist at major pharmaceutical companies with over 20 years of experience in drug discovery and development.</p>
+                        <div class="flex space-x-3">
+                            <a href="#" class="text-gray-500 hover:text-primary transition-all-300">
+                                <i class="fa fa-linkedin"></i>
+                            </a>
+                            <a href="#" class="text-gray-500 hover:text-primary transition-all-300">
+                                <i class="fa fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://p11-doubao-search-sign.byteimg.com/labis/907bdde510c5c620246bb059ddfc1772~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787453777&x-signature=phVRYQwc6BZdXMMiOs3wupNL8tA%3D" alt="Dr. Sarah Johnson" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-1">Dr. Sarah Johnson, Ph.D.</h3>
+                        <p class="text-primary mb-4">Vice President of Research</p>
+                        <p class="text-gray-700 mb-4">Expert in molecular biology and protein engineering with breakthrough work in targeted therapeutics.</p>
+                        <div class="flex space-x-3">
+                            <a href="#" class="text-gray-500 hover:text-primary transition-all-300">
+                                <i class="fa fa-linkedin"></i>
+                            </a>
+                            <a href="#" class="text-gray-500 hover:text-primary transition-all-300">
+                                <i class="fa fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://p26-doubao-search-sign.byteimg.com/labis/5cbb0a95fb5cfba41440c4a5952b5e31~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787453777&x-signature=91csTHcUJu6OMdSaUi5wY01QjGI%3D" alt="Dr. Michael Chen" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-1">Dr. Michael Chen, M.D., Ph.D.</h3>
+                        <p class="text-primary mb-4">Vice President of Clinical Development</p>
+                        <p class="text-gray-700 mb-4">Board-certified physician-scientist with extensive experience in clinical trial design and execution.</p>
+                        <div class="flex space-x-3">
+                            <a href="#" class="text-gray-500 hover:text-primary transition-all-300">
+                                <i class="fa fa-linkedin"></i>
+                            </a>
+                            <a href="#" class="text-gray-500 hover:text-primary transition-all-300">
+                                <i class="fa fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publications & Collaborations Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold uppercase mb-4">Publications & Collaborations</h2>
+                <p class="text-lg max-w-3xl mx-auto">Advancing science through research and partnerships</p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-1/2 md:pr-8 mb-10 md:mb-0" data-aos="fade-right">
+                    <h3 class="text-2xl font-bold mb-6">Key Publications</h3>
+                    <ul class="space-y-6">
+                        <li class="border-l-4 border-primary pl-4">
+                            <p class="font-bold mb-1">Smith J, et al. (2025)</p>
+                            <p class="text-gray-700 mb-2">"Novel Target Identification for Inflammatory Diseases Using AI-Driven Approaches."</p>
+                            <p class="text-primary">Nature Biotechnology, 43(2), 123-135.</p>
+                        </li>
+                        <li class="border-l-4 border-primary pl-4">
+                            <p class="font-bold mb-1">Johnson S, et al. (2024)</p>
+                            <p class="text-gray-700 mb-2">"Development of Selective Small Molecule Inhibitors for Cancer Treatment."</p>
+                            <p class="text-primary">Journal of Medicinal Chemistry, 67(4), 321-338.</p>
+                        </li>
+                        <li class="border-l-4 border-primary pl-4">
+                            <p class="font-bold mb-1">Chen M, et al. (2024)</p>
+                            <p class="text-gray-700 mb-2">"Phase 2 Clinical Trial Results of HYG-101 in Rheumatoid Arthritis Patients."</p>
+                            <p class="text-primary">New England Journal of Medicine, 388(15), 1345-1356.</p>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="md:w-1/2 md:pl-8" data-aos="fade-left">
+                    <h3 class="text-2xl font-bold mb-6">Research Collaborations</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-center">
+                            <i class="fa fa-university text-primary text-2xl mr-4"></i>
+                            <div>
+                                <p class="font-bold">Harvard Medical School</p>
+                                <p class="text-gray-700">Target identification and validation</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-flask text-primary text-2xl mr-4"></i>
+                            <div>
+                                <p class="font-bold">Broad Institute</p>
+                                <p class="text-gray-700">Genomic and proteomic analysis</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-hospital-o text-primary text-2xl mr-4"></i>
+                            <div>
+                                <p class="font-bold">Mayo Clinic</p>
+                                <p class="text-gray-700">Clinical trial collaboration</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-building text-primary text-2xl mr-4"></i>
+                            <div>
+                                <p class="font-bold">Pfizer Inc.</p>
+                                <p class="text-gray-700">Drug discovery partnership</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="py-20 bg-primary-dark text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold uppercase mb-6" data-aos="fade-up">Join Our Scientific Community</h2>
+            <p class="text-xl mb-10 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">Explore career opportunities, research collaborations, or partnership possibilities with Hygtia Therapeutics.</p>
+            <a href="contact.html" class="bg-white text-primary hover:bg-gray-100 font-medium py-3 px-8 rounded-md transition-all-300 inline-block" data-aos="fade-up" data-aos-delay="200">Contact Us</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-gray text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="text-primary text-3xl font-bold">hygtia</div>
+                        <div class="text-white text-xs ml-1">THERAPEUTICS</div>
+                    </div>
+                    <p class="text-gray-400 mb-6">Pioneering transformative therapies to address unmet medical needs.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-primary transition-all-300">
+                            <i class="fa fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-all-300">
+                            <i class="fa fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-all-300">
+                            <i class="fa fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-all-300">
+                            <i class="fa fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6 uppercase">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-primary transition-all-300">Home</a></li>
+                        <li><a href="science.html" class="text-gray-400 hover:text-primary transition-all-300">Our Science</a></li>
+                        <li><a href="pipeline.html" class="text-gray-400 hover:text-primary transition-all-300">Our Pipeline</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-all-300">About Us</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-primary transition-all-300">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6 uppercase">Contact</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker text-primary mt-1 mr-3"></i>
+                            <span class="text-gray-400">123 Innovation Way, Suite 450<br>Cambridge, MA 02142, USA</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-envelope text-primary mr-3"></i>
+                            <a href="mailto:info@hygtia.com" class="text-gray-400 hover:text-primary transition-all-300">info@hygtia.com</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-phone text-primary mr-3"></i>
+                            <a href="tel:+16175551234" class="text-gray-400 hover:text-primary transition-all-300">+1 (617) 555-1234</a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6 uppercase">Legal</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-all-300">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-all-300">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-all-300">Cookie Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-all-300">Legal Notices</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+                <p class="text-gray-500">&copy; 2026 Hygtia Therapeutics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize AOS Animation Library
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true
+            });
+            
+            // Mobile Menu Toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // Smooth Scrolling for Anchor Links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        if (!mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                        }
+                    }
+                });
+            });
+            
+            // Active Navigation Link Highlighting
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            window.addEventListener('scroll', function() {
+                let current = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (window.pageYOffset >= sectionTop - 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}` || 
+                        (current === '' && link.getAttribute('href') === 'science.html')) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
